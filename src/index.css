@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #EF1D26;
+  --color-brand-pink: #ED1C8B;
+  --color-navy: #121212; /* Rich Black for branding contrast */
+  --color-blue: #0A0A0A;
+  --color-accent: #EF1D26; /* Primary Red */
+  --color-accent-hover: #D11921;
+  --color-gold: #F5A623;
+  --color-light: #f8f9fa;
+  --color-grey: #8A9BB0;
+  --color-dark-grey: #3A4A5C;
+  --color-border: #D0DAE8;
+  
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-condensed: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+
+  --animate-reveal: reveal 0.6s ease-out forwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  background-color: white;
+  color: var(--color-navy);
+  font-family: var(--font-jakarta);
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    font-family: var(--font-jakarta);
+    line-height: 1.1;
+  }
+
+  p, span, li, td, th {
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  button, a {
+    font-weight: 600;
+    font-family: var(--font-jakarta);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+}
+
+/* THEMED SECTIONS with MOBILE POLISH */
+.section-navy {
+  background-color: var(--color-navy);
+  color: white;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section-navy {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.section-navy h1, .section-navy h2, .section-navy h3 { color: white; }
+.section-navy p, .section-navy span, .section-navy li { color: rgba(255, 255, 255, 0.9); }
+
+.section-white {
+  background-color: white;
+  color: var(--color-navy);
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section-white {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+.section-white h1, .section-white h2, .section-white h3 { color: var(--color-navy); }
+.section-white p, .section-white span, .section-white li { color: var(--color-dark-grey); }
+
+/* SEMANTIC TYPOGRAPHY SYSTEM */
+.section-tag {
+  color: var(--color-brand-red);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  font-size: 0.75rem !important;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.subtext-premium {
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+@media (min-width: 768px) {
+  .subtext-premium {
+    font-size: 1.1rem;
+  }
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .card-title {
+    font-size: 1.25rem;
+  }
+}
+
+.btn-premium {
+  padding: 0.9rem 2.2rem;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* HERO MINI FORM - Brand Style (Red) */
+.hero-form-card {
+  background: white;
+  padding: 1.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-brand-red);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 380px;
+}
+
+@media (min-width: 768px) {
+  .hero-form-card {
+    padding: 2.5rem;
+  }
+}
+
+.hero-form-card h4 {
+  color: var(--color-navy);
+  font-size: 1.6rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .hero-form-card h4 {
+    font-size: 1.8rem;
+  }
+}
+
+.hero-form-card .btn-quote {
+  width: 100%;
+  padding: 1.2rem;
+  background-color: var(--color-brand-red);
+  color: white;
+  font-weight: 700;
+  border-radius: 6px;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+/* Global Adjustments */
+.nav-link {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.reveal.visible {
+  animation: reveal 0.6s ease-out forwards;
+}
+
+/* Scroll Indicators & Utilities */
+.scroll-hint {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 900;
+  opacity: 0.4;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
