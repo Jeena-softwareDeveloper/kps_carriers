@@ -4,9 +4,29 @@ import tataAceImg from "../../../assets/fleet/tata_ace.png";
 import eicherImg from "../../../assets/fleet/eicher_14ft.png";
 
 /* ─── tokens ─────────────────────────────────────────── */
-const RED   = "#D0292A";
-const NAVY  = "#0D1B3E";
+const RED   = "#EE1C25";
+const NAVY  = "#000000";
 const LIGHT = "#F7F6F2";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.33, 1, 0.68, 1] as const },
+  },
+};
 
 interface Vehicle {
   id: string;
@@ -99,15 +119,13 @@ const SERVICES = [
 const VehicleCard = ({ vehicle }: { vehicle: Vehicle }) => {
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      variants={itemVariants}
       whileHover={{ y: -8 }}
       style={{
         background: "#fff",
         borderRadius: 20,
         overflow: "hidden",
-        border: `1px solid ${NAVY}10`,
+        border: `1px solid #00000010`,
         boxShadow: "0 10px 30px rgba(0,0,0,0.05)",
         display: "flex",
         flexDirection: "column",
@@ -137,32 +155,32 @@ const VehicleCard = ({ vehicle }: { vehicle: Vehicle }) => {
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <div style={{ color: RED }}><Weight size={14} /></div>
             <div>
-              <div style={{ fontSize: 10, color: `${NAVY}60`, fontWeight: 700, textTransform: "uppercase" }}>Payload</div>
+              <div style={{ fontSize: 10, color: `#00000060`, fontWeight: 700, textTransform: "uppercase" }}>Payload</div>
               <div style={{ fontSize: 13, fontWeight: 800, color: NAVY }}>{vehicle.capacity}</div>
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <div style={{ color: RED }}><Layers size={14} /></div>
             <div>
-              <div style={{ fontSize: 10, color: `${NAVY}60`, fontWeight: 700, textTransform: "uppercase" }}>Body Type</div>
+              <div style={{ fontSize: 10, color: `#00000060`, fontWeight: 700, textTransform: "uppercase" }}>Body Type</div>
               <div style={{ fontSize: 12, fontWeight: 800, color: NAVY }}>{vehicle.body}</div>
             </div>
           </div>
         </div>
 
-        <p style={{ fontSize: 13, color: `${NAVY}70`, lineHeight: 1.6, marginBottom: 24, flex: 1 }}>
+        <p style={{ fontSize: 13, color: `#00000070`, lineHeight: 1.6, marginBottom: 24, flex: 1 }}>
           {vehicle.useCase}
         </p>
 
         <div style={{ 
-          borderTop: `1px solid ${NAVY}08`, 
+          borderTop: `1px solid #00000008`, 
           paddingTop: 16, 
           display: "flex", 
           alignItems: "center", 
           justifyContent: "space-between" 
         }}>
           <div>
-            <div style={{ fontSize: 10, color: `${NAVY}40`, fontWeight: 700, textTransform: "uppercase" }}>Indicative Rate</div>
+            <div style={{ fontSize: 10, color: `#00000040`, fontWeight: 700, textTransform: "uppercase" }}>Indicative Rate</div>
             <div style={{ fontSize: 15, fontWeight: 900, color: RED }}>{vehicle.priceHint}</div>
           </div>
           <motion.button
@@ -196,13 +214,25 @@ export const WhatWeProvide = () => {
         overflow: "hidden"
       }}>
         {/* Decorative elements */}
-        <div style={{ position: "absolute", top: -100, right: -100, width: 400, height: 400, borderRadius: "50%", background: "rgba(255,255,255,0.03)" }} />
-        <div style={{ position: "absolute", bottom: -150, left: -100, width: 500, height: 500, borderRadius: "50%", background: "rgba(208,41,42,0.05)" }} />
+        <motion.div 
+          animate={{ scale: [1, 1.2, 1], rotate: [0, 5, 0] }}
+          transition={{ duration: 15, repeat: Infinity }}
+          style={{ position: "absolute", top: -100, right: -100, width: 400, height: 400, borderRadius: "50%", background: "rgba(255,255,255,0.03)" }} 
+        />
+        <motion.div 
+          animate={{ x: [-20, 20, -20] }}
+          transition={{ duration: 10, repeat: Infinity }}
+          style={{ position: "absolute", bottom: -150, left: -100, width: 500, height: 500, borderRadius: "50%", background: "rgba(238,28,37,0.05)" }} 
+        />
 
-        <div style={{ maxWidth: 800, margin: "0 auto", position: "relative", zIndex: 1 }}>
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          style={{ maxWidth: 800, margin: "0 auto", position: "relative", zIndex: 1 }}
+        >
           <motion.span 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            variants={itemVariants}
             style={{ 
               display: "inline-block", background: RED, padding: "6px 16px", 
               borderRadius: 100, fontSize: 11, fontWeight: 900, textTransform: "uppercase", 
@@ -212,23 +242,23 @@ export const WhatWeProvide = () => {
             Our Fleet & Services
           </motion.span>
           <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            variants={itemVariants}
             style={{ fontSize: "clamp(2.2rem, 6vw, 4rem)", fontWeight: 950, lineHeight: 1.1, marginBottom: 24, letterSpacing: "-0.04em" }}
           >
             Diverse Solutions for <br />
             <span style={{ color: RED }}>Every Load Requirement.</span>
           </motion.h1>
           <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+            variants={itemVariants}
             style={{ fontSize: "clamp(1rem, 2vw, 1.25rem)", opacity: 0.8, lineHeight: 1.6, maxWidth: 640, margin: "0 auto 40px" }}
           >
             Whether it's a small parcel moving intra-city or 25 tons of raw materials crossing state lines, we have the specialized assets to handle it.
           </motion.p>
 
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 32 }}>
+          <motion.div 
+            variants={itemVariants}
+            style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 32 }}
+          >
             {SERVICES.map((s, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ color: RED }}>{s.icon}</div>
@@ -238,65 +268,95 @@ export const WhatWeProvide = () => {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* ── FLEET GRID ───────────────────────────────────── */}
       <section style={{ padding: "96px clamp(20px, 6%, 100px)", background: LIGHT }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 48, gap: 24, flexWrap: "wrap" }}>
-            <div>
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={containerVariants}
+            style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 48, gap: 24, flexWrap: "wrap" }}
+          >
+            <motion.div variants={itemVariants}>
               <div style={{ fontSize: 12, fontWeight: 900, color: RED, textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: 12 }}>Vehicle Catalog</div>
               <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.5rem)", fontWeight: 900, color: NAVY, margin: 0 }}>Available On-Demand</h2>
-            </div>
-            <div style={{ color: `${NAVY}60`, fontSize: 14, fontWeight: 600, maxWidth: 320 }}>
+            </motion.div>
+            <motion.div variants={itemVariants} style={{ color: `#00000060`, fontSize: 14, fontWeight: 600, maxWidth: 320 }}>
               Proprietary asset-based model ensures specialized vehicles are always ready for your booking.
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
-            gap: 32
-          }}>
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={containerVariants}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 340px), 1fr))",
+              gap: 32
+            }}
+          >
             {FLEET.map(v => <VehicleCard key={v.id} vehicle={v} />)}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* ── FINAL CTA ────────────────────────────────────── */}
       <section style={{ padding: "80px clamp(20px, 6%, 100px)", textAlign: "center" }}>
-        <div style={{ 
-          maxWidth: 900, margin: "0 auto", padding: "64px 40px", 
-          background: NAVY, borderRadius: 32, color: "#fff",
-          position: "relative", overflow: "hidden" 
-        }}>
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          style={{ 
+            maxWidth: 900, margin: "0 auto", padding: "64px 40px", 
+            background: NAVY, borderRadius: 32, color: "#fff",
+            position: "relative", overflow: "hidden",
+            boxShadow: "0 40px 100px rgba(0,0,0,0.15)"
+          }}
+        >
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+            style={{ position: "absolute", top: -100, right: -100, width: 300, height: 300, border: "1px solid rgba(255,255,255,0.05)", borderRadius: "50%" }}
+          />
+          
           <h2 style={{ fontSize: "clamp(1.5rem, 4vw, 2.5rem)", fontWeight: 900, marginBottom: 20 }}>Ready to move your freight?</h2>
           <p style={{ fontSize: 16, opacity: 0.7, marginBottom: 40, maxWidth: 500, margin: "0 auto 40px" }}>
             Connect with our logistics experts to get a tailored solution for your recurring or one-time business needs.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16 }}>
-            <a href="tel:9667309777" style={{
-              background: RED, color: "#fff", textDecoration: "none",
-              padding: "16px 32px", borderRadius: 100, fontWeight: 900, fontSize: 16,
-              boxShadow: `0 6px 20px ${RED}50`, display: "flex", alignItems: "center", gap: 10
-            }}>
+            <motion.a 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              href="tel:9667309777" 
+              style={{
+                background: RED, color: "#fff", textDecoration: "none",
+                padding: "16px 32px", borderRadius: 100, fontWeight: 900, fontSize: 16,
+                boxShadow: `0 6px 20px #EE1C2550`, display: "flex", alignItems: "center", gap: 10
+              }}
+            >
               <Phone size={18} /> Call 9667309777
-            </a>
-            <button style={{
-              background: "transparent", color: "#fff", border: "2px solid rgba(255,255,255,0.2)",
-              padding: "16px 32px", borderRadius: 100, fontWeight: 800, fontSize: 16,
-              cursor: "pointer", transition: "border-color 0.2s"
-            }}
-             onMouseEnter={e => e.currentTarget.style.borderColor = "#fff"}
-             onMouseLeave={e => e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)"}
+            </motion.a>
+            <motion.button 
+              whileHover={{ scale: 1.05, borderColor: "#fff" }}
+              whileTap={{ scale: 0.95 }}
+              style={{
+                background: "transparent", color: "#fff", border: "2px solid rgba(255,255,255,0.2)",
+                padding: "16px 32px", borderRadius: 100, fontWeight: 800, fontSize: 16,
+                cursor: "pointer", transition: "border-color 0.2s"
+              }}
             >
               Request a Callback
-            </button>
+            </motion.button>
           </div>
-        </div>
+        </motion.div>
       </section>
 
     </div>

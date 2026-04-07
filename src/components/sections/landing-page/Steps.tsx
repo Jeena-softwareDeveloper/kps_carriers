@@ -1,84 +1,126 @@
 import { motion } from "framer-motion";
 
+/* ─── tokens ─────────────────────────────────────────── */
+const RED   = "#EE1C25";
+const NAVY  = "#000000";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, x: -30 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.6, ease: [0.33, 1, 0.68, 1] as const },
+  },
+};
+
 export const Steps = () => {
   const steps = [
     {
       id: 1,
       title: "Book Your Truck 🚛",
       desc: "Enter pickup & drop location for business-grade FTL logistics across South India.",
-      color: "bg-brand-red/10 text-brand-red",
+      color: `${RED}15`,
+      textColor: RED
     },
     {
       id: 2,
       title: "Get Instant Quote 📜",
       desc: "Connect with our team for transparent pricing and vehicle confirmation within minutes.",
-      color: "bg-green-50 text-green-600",
+      color: "#e8f5e9",
+      textColor: "#2e7d32"
     },
     {
       id: 3,
       title: "Experience Hassle-Free Move 📍",
       desc: "Stay updated with real-time communication and live visibility of your freight movement.",
-      color: "bg-blue-50 text-blue-600",
+      color: "#e3f2fd",
+      textColor: "#1565c0"
     }
   ];
 
   return (
-    <section id="steps" className="section-white py-10 lg:py-24 px-[5%] lg:px-[8%] bg-white overflow-hidden">
-      <div className="container mx-auto">
-        <div className="text-center mb-10 lg:mb-20">
-          <h2 className="text-[clamp(1.8rem,5vw,2.5rem)] font-extrabold text-navy px-4">
-            Book Transport Vehicles in <span className="text-brand-red">Easy Steps</span>
+    <section id="steps" style={{ background: "#fff", padding: "96px clamp(20px,6%,100px)", overflow: "hidden" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          style={{ textAlign: "center", marginBottom: 64 }}
+        >
+          <h2 style={{ fontSize: "clamp(1.8rem, 5vw, 2.8rem)", fontWeight: 900, color: NAVY, margin: 0 }}>
+            Book Transport Vehicles in <span style={{ color: RED }}>Easy Steps</span>
           </h2>
-          <p className="text-navy/50 font-bold uppercase tracking-widest text-[0.7rem] lg:text-[0.8rem] mt-3">
+          <p style={{ color: "rgba(0,0,0,0.4)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.2em", fontSize: 11, marginTop: 12 }}>
             Enjoy fast business delivery experience!
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-16 items-center">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 480px), 1fr))", gap: 64, alignItems: "center" }}>
           
           {/* Steps Column */}
-          <div className="space-y-8 lg:space-y-12">
-            {steps.map((s, i) => (
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={containerVariants}
+            style={{ display: "flex", flexDirection: "column", gap: 40 }}
+          >
+            {steps.map((s) => (
               <motion.div 
                 key={s.id}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6 }}
-                className="flex gap-6 lg:gap-8 group"
+                variants={itemVariants}
+                style={{ display: "flex", gap: 24, alignItems: "flex-start" }}
               >
-                <div className={`w-12 h-12 lg:w-16 lg:h-16 rounded-full flex items-center justify-center flex-shrink-0 text-[1.2rem] lg:text-[1.5rem] font-black transition-all ${s.color} shadow-lg group-hover:shadow-xl`}>
+                <div style={{ 
+                  width: 64, height: 64, borderRadius: "50%", background: s.color, color: s.textColor,
+                  display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.5rem", fontWeight: 900,
+                  flexShrink: 0, boxShadow: "0 10px 20px rgba(0,0,0,0.05)"
+                }}>
                   {s.id}
                 </div>
-                <div className="pt-1">
-                  <h3 className="text-[1.2rem] lg:text-[1.4rem] font-extrabold text-navy mb-1 lg:mb-2 group-hover:text-brand-red transition-colors">
+                <div style={{ paddingTop: 8 }}>
+                  <h3 style={{ fontSize: "1.4rem", fontWeight: 800, color: NAVY, marginBottom: 8, transition: "color 0.3s" }}>
                     {s.title}
                   </h3>
-                  <p className="text-navy/60 max-w-[440px] font-medium leading-relaxed text-[0.9rem] lg:text-[1rem]">
+                  <p style={{ color: "rgba(0,0,0,0.6)", fontSize: 16, lineHeight: 1.6, maxWidth: 440 }}>
                     {s.desc}
                   </p>
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
 
           {/* Visual Column */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            initial={{ opacity: 0, scale: 0.9, y: 30 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex justify-center lg:justify-end relative mt-12 lg:mt-0"
+            transition={{ duration: 0.8 }}
+            style={{ display: "flex", justifyContent: "center", position: "relative" }}
           >
-            {/* Decorative Pulse Circles - Only on Desktop for better mobile performance */}
-            <div className="absolute inset-0 hidden lg:flex items-center justify-center opacity-20 -z-10">
-                <div className="w-[400px] h-[400px] border-2 border-brand-red rounded-full animate-ping"></div>
+            <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: 0.1, zIndex: -1 }}>
+                <motion.div 
+                  animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
+                  transition={{ duration: 3, repeat: Infinity }}
+                  style={{ width: 400, height: 400, border: `2px solid ${RED}`, borderRadius: "50%" }} 
+                />
             </div>
             
             <img 
               src="/mobile-app.png" 
               alt="KPS Carriers App Mockup" 
-              className="w-full max-w-[320px] lg:max-w-[440px] h-auto drop-shadow-[0_40px_80px_rgba(0,0,0,0.15)] hover:scale-102 transition-transform duration-700"
+              style={{ width: "100%", maxWidth: 380, height: "auto", filter: "drop-shadow(0 40px 80px rgba(0,0,0,0.15))" }}
             />
           </motion.div>
 

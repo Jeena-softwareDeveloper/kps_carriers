@@ -1,25 +1,33 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 /* ─── tokens ─────────────────────────────────────────── */
-const RED   = "#D0292A";
-const NAVY  = "#0D1B3E";
+const RED   = "#EE1C25";
+const NAVY  = "#000000";
 const LIGHT = "#F7F6F2";
 
-/* ─── tiny hooks ─────────────────────────────────────── */
-function useInView(threshold = 0.15): [React.RefObject<HTMLDivElement | null>, boolean] {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } },
-      { threshold }
-    );
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [threshold]);
-  return [ref, visible];
-}
+/* ─── animation variants ────────────────────────────── */
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+};
 
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.33, 1, 0.68, 1] as const },
+  },
+};
+
+/* ─── tiny hooks ─────────────────────────────────────── */
 function useCountUp(end: number, active: boolean, duration = 1800) {
   const [val, setVal] = useState(0);
   useEffect(() => {
@@ -36,13 +44,6 @@ function useCountUp(end: number, active: boolean, duration = 1800) {
   }, [active, end, duration]);
   return val;
 }
-
-/* ─── shared animation styles ─────────────────────────── */
-const fadeUp = (visible: boolean, delay = 0): React.CSSProperties => ({
-  opacity: visible ? 1 : 0,
-  transform: visible ? "translateY(0)" : "translateY(32px)",
-  transition: `opacity 0.65s ease ${delay}s, transform 0.65s ease ${delay}s`,
-});
 
 /* ─── data ───────────────────────────────────────────── */
 
@@ -89,15 +90,19 @@ const Label = ({ children }: { children: React.ReactNode }) => (
 );
 
 /* ─── Stat counter ───────────────────────────────────── */
-function StatCard({ end, label, suffix, active }: { end: number, label: string, suffix: string, active: boolean }) {
+function StatCard({ end, label, suffix }: { end: number, label: string, suffix: string }) {
+  const [active, setActive] = useState(false);
   const val = useCountUp(end, active);
   return (
-    <div style={{ textAlign: "center", padding: "0 8px" }}>
+    <motion.div 
+      onViewportEnter={() => setActive(true)}
+      style={{ textAlign: "center", padding: "0 8px" }}
+    >
       <div style={{ fontSize: "clamp(1.5rem, 4vw, 2.8rem)", fontWeight: 900, color: "#fff", lineHeight: 1.1 }}>
         {val.toLocaleString()}{suffix}
       </div>
       <div style={{ fontSize: "clamp(10px, 2vw, 13px)", color: "rgba(255,255,255,0.7)", marginTop: 4, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>{label}</div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -149,7 +154,6 @@ function Marquee({ items }: { items: string[] }) {
   );
 }
 
-/* ─── Main Component ──────────────────────────────────── */
 interface FormData {
   name: string;
   company: string;
@@ -160,12 +164,6 @@ interface FormData {
 export const Enterprise = () => {
   const [formData, setFormData] = useState<FormData>({ name:"", company:"", phone:"", email:"" });
 
-  const [heroRef, heroVis] = useInView(0.05);
-  const [statsRef, statsVis] = useInView(0.2);
-  const [citiesRef, citiesVis] = useInView(0.1);
-  const [testRef, testVis] = useInView(0.1);
-  const [faqRef, faqVis] = useInView(0.1);
-
   const handleSubmit = () => {
     alert(`Thanks ${formData.name || "there"}! We'll be in touch shortly.`);
   };
@@ -175,7 +173,6 @@ export const Enterprise = () => {
 
       {/* ── HERO ─────────────────────────────────────────── */}
       <section
-        ref={heroRef}
         style={{
           minHeight: "100vh", display: "flex", alignItems: "center",
           padding: "80px clamp(20px,6%,100px)",
@@ -187,14 +184,20 @@ export const Enterprise = () => {
         <div style={{ position:"absolute", top:-80, right:-80, width:400, height:400, borderRadius:"50%", background:`${RED}08`, pointerEvents:"none" }} />
         <div style={{ position:"absolute", bottom:-60, left:-60, width:300, height:300, borderRadius:"50%", background:`${NAVY}05`, pointerEvents:"none" }} />
 
-        <div style={{
-          maxWidth: 1200, margin: "0 auto", width: "100%",
-          display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,420px),1fr))", gap: 56, alignItems: "center"
-        }}>
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          style={{
+            maxWidth: 1200, margin: "0 auto", width: "100%",
+            display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,420px),1fr))", gap: 56, alignItems: "center"
+          }}
+        >
 
           {/* Left */}
-          <div>
-            <div style={{ ...fadeUp(heroVis, 0) }}>
+          <motion.div variants={itemVariants}>
+            <div>
               <Label>Enterprise Logistics</Label>
               <h1 style={{
                 fontSize: "clamp(2rem,4.5vw,3.4rem)", fontWeight: 900, color: NAVY,
@@ -210,7 +213,6 @@ export const Enterprise = () => {
 
             {/* Tags - Scrollable on mobile */}
             <div style={{
-              ...fadeUp(heroVis, 0.15),
               display: "flex",
               overflowX: "auto",
               overflowY: "hidden",
@@ -226,7 +228,7 @@ export const Enterprise = () => {
             }} className="hide-scrollbar">
               {TAGS.map((t, i) => (
                 <span key={i} style={{
-                  background: "#fff", border: `1.5px solid ${NAVY}18`, borderRadius: 100,
+                  background: "#fff", border: `1.5px solid #00000018`, borderRadius: 100,
                   padding: "10px 22px", fontSize: 13, fontWeight: 700, color: NAVY,
                   boxShadow: "0 4px 12px rgba(0,0,0,0.06)", display: "flex", alignItems: "center", gap: 10,
                   flexShrink: 0, whiteSpace: "nowrap"
@@ -238,28 +240,30 @@ export const Enterprise = () => {
             </div>
 
             {/* Phone CTA */}
-            <div style={{ ...fadeUp(heroVis, 0.25), marginTop: 36, display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+            <div style={{ marginTop: 36, display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
               <a href="tel:9667309777" style={{
                 background: RED, color: "#fff", textDecoration: "none",
                 padding: "12px 28px", borderRadius: 100, fontWeight: 800, fontSize: 15,
-                boxShadow: `0 6px 24px ${RED}40`, transition: "transform 0.2s, box-shadow 0.2s",
+                boxShadow: `0 6px 24px #EE1C2540`, transition: "transform 0.2s, box-shadow 0.2s",
                 display: "inline-block"
               }}
-                onMouseEnter={e => { e.currentTarget.style.transform="translateY(-2px)"; e.currentTarget.style.boxShadow=`0 10px 32px ${RED}50`; }}
-                onMouseLeave={e => { e.currentTarget.style.transform="none"; e.currentTarget.style.boxShadow=`0 6px 24px ${RED}40`; }}
+                onMouseEnter={e => { e.currentTarget.style.transform="translateY(-2px)"; e.currentTarget.style.boxShadow=`0 10px 32px #EE1C2550`; }}
+                onMouseLeave={e => { e.currentTarget.style.transform="none"; e.currentTarget.style.boxShadow=`0 6px 24px #EE1C2540`; }}
               >
                 Call 9667309777 →
               </a>
               <span style={{ fontSize: 13, color:`${NAVY}60`, fontWeight: 600 }}>or fill the form →</span>
             </div>
-          </div>
+          </motion.div>
 
           {/* Form card */}
-          <div style={{
-            ...fadeUp(heroVis, 0.1),
-            background: "#fff", borderRadius: 20, border: `1px solid ${NAVY}12`,
-            padding: "clamp(24px,4%,40px)", boxShadow: "0 20px 60px rgba(0,0,0,0.08)"
-          }}>
+          <motion.div 
+            variants={itemVariants}
+            style={{
+              background: "#fff", borderRadius: 20, border: `1px solid #00000012`,
+              padding: "clamp(24px,4%,40px)", boxShadow: "0 20px 60px rgba(0,0,0,0.08)"
+            }}
+          >
             <h3 style={{ fontSize: 22, fontWeight: 800, color: NAVY, margin: "0 0 4px" }}>Get a Custom Quote</h3>
             <p style={{ fontSize: 13, color: `${NAVY}60`, margin: "0 0 28px" }}>Our team responds within 2 hours.</p>
 
@@ -277,12 +281,12 @@ export const Enterprise = () => {
                   onChange={e => setFormData(p => ({ ...p, [f.field]: e.target.value }))}
                   style={{
                     width: "100%", padding: "13px 16px", borderRadius: 10,
-                    border: `1.5px solid ${NAVY}18`, outline: "none", fontSize: 14,
+                    border: `1.5px solid #00000018`, outline: "none", fontSize: 14,
                     color: NAVY, background: LIGHT, boxSizing: "border-box",
                     transition: "border-color 0.2s"
                   }}
                   onFocus={e => { e.target.style.borderColor = RED; e.target.style.background = "#fff"; }}
-                  onBlur={e => { e.target.style.borderColor = `${NAVY}18`; e.target.style.background = LIGHT; }}
+                  onBlur={e => { e.target.style.borderColor = `#00000018`; e.target.style.background = LIGHT; }}
                 />
               </div>
             ))}
@@ -300,8 +304,8 @@ export const Enterprise = () => {
             >
               Get in Touch →
             </button>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* ── CLIENT MARQUEE ───────────────────────────────── */}
@@ -314,87 +318,112 @@ export const Enterprise = () => {
 
 
       {/* ── STATS ────────────────────────────────────────── */}
-      <section ref={statsRef} style={{
+      <section style={{
         padding:"40px clamp(12px,4%,32px)",
-        background:`linear-gradient(135deg, ${NAVY} 0%, #1a3568 50%, ${RED} 120%)`
+        background:`linear-gradient(135deg, ${NAVY} 0%, #1a3568 50%, #EE1C25 120%)`
       }}>
         <div style={{
           maxWidth:1200, margin:"0 auto",
           display:"grid", gridTemplateColumns:"repeat(3, 1fr)",
           gap:12, alignItems:"center", justifyItems:"center"
         }}>
-          {STATS.map((s,i) => <StatCard key={i} {...s} active={statsVis} />)}
+          {STATS.map((s,i) => <StatCard key={i} {...s} />)}
         </div>
       </section>
 
       {/* ── CITIES ───────────────────────────────────────── */}
-      <section ref={citiesRef} style={{ padding:"96px clamp(20px,6%,100px)" }}>
+      <section style={{ padding:"96px clamp(20px,6%,100px)" }}>
         <div style={{ maxWidth:1200, margin:"0 auto" }}>
-          <div style={{ textAlign:"center", marginBottom:48, ...fadeUp(citiesVis,0) }}>
-            <Label>Our Footprint</Label>
-            <h2 style={{ fontSize:"clamp(1.6rem,3vw,2.6rem)", fontWeight:900, color:NAVY, margin:"0 0 12px" }}>
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={containerVariants}
+            style={{ textAlign:"center", marginBottom:48 }}
+          >
+            <motion.div variants={itemVariants}><Label>Our Footprint</Label></motion.div>
+            <motion.h2 variants={itemVariants} style={{ fontSize:"clamp(1.6rem,3vw,2.6rem)", fontWeight:900, color:NAVY, margin:"0 0 12px" }}>
               Our Growing Network
-            </h2>
-            <p style={{ fontSize:15, color:`${NAVY}70`, maxWidth:520, margin:"0 auto" }}>
+            </motion.h2>
+            <motion.p variants={itemVariants} style={{ fontSize:15, color:`#00000070`, maxWidth:520, margin:"0 auto" }}>
               Present in 21+ cities with a fleet of 7.5L+ driver partners — trusted by businesses big and small.
-            </p>
-          </div>
-          <div style={{ display:"flex", flexWrap:"wrap", gap:10, justifyContent:"center", ...fadeUp(citiesVis,0.1) }}>
+            </motion.p>
+          </motion.div>
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={containerVariants}
+            style={{ display:"flex", flexWrap:"wrap", gap:10, justifyContent:"center" }}
+          >
             {CITIES.map((c,i) => (
-              <span
+              <motion.span
                 key={i}
+                variants={itemVariants}
                 style={{
                   padding:"8px 18px", borderRadius:100, fontSize:13, fontWeight:600,
-                  background:LIGHT, color:`${NAVY}CC`, cursor:"default",
-                  border:`1px solid ${NAVY}10`, transition:"background 0.2s, color 0.2s"
+                  background:LIGHT, color:`#000000CC`, cursor:"default",
+                  border:`1px solid #00000010`, transition:"background 0.2s, color 0.2s"
                 }}
-                onMouseEnter={e => { e.currentTarget.style.background=RED; e.currentTarget.style.color="#fff"; }}
-                onMouseLeave={e => { e.currentTarget.style.background=LIGHT; e.currentTarget.style.color=`${NAVY}CC`; }}
+                onMouseEnter={e => { e.currentTarget.style.background="#EE1C25"; e.currentTarget.style.color="#fff"; }}
+                onMouseLeave={e => { e.currentTarget.style.background=LIGHT; e.currentTarget.style.color=`#000000CC`; }}
               >
                 {c}
-              </span>
+              </motion.span>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* ── TESTIMONIALS ─────────────────────────────────── */}
-      <section ref={testRef} style={{ padding:"96px clamp(20px,6%,100px)", background:LIGHT }}>
+      <section style={{ padding:"96px clamp(20px,6%,100px)", background:LIGHT }}>
         <div style={{ maxWidth:1200, margin:"0 auto" }}>
-          <div style={{ textAlign:"center", marginBottom:52, ...fadeUp(testVis,0) }}>
-            <Label>Testimonials</Label>
-            <h2 style={{ fontSize:"clamp(1.6rem,3vw,2.6rem)", fontWeight:900, color:NAVY, margin:0 }}>
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={containerVariants}
+            style={{ textAlign:"center", marginBottom:52 }}
+          >
+            <motion.div variants={itemVariants}><Label>Testimonials</Label></motion.div>
+            <motion.h2 variants={itemVariants} style={{ fontSize:"clamp(1.6rem,3vw,2.6rem)", fontWeight:900, color:NAVY, margin:0 }}>
               Words From Happy Customers
-            </h2>
-          </div>
-          <div style={{
-            display:"grid",
-            gridTemplateColumns:"repeat(auto-fit, minmax(min(100%,280px),1fr))",
-            gap:24
-          }}>
+            </motion.h2>
+          </motion.div>
+          <motion.div 
+             initial="hidden"
+             whileInView="visible"
+             viewport={{ once: true }}
+             variants={containerVariants}
+             style={{
+               display:"grid",
+               gridTemplateColumns:"repeat(auto-fit, minmax(min(100%,280px),1fr))",
+               gap:24
+             }}
+          >
             {TESTIMONIALS.map((t,i) => (
-              <div
+              <motion.div
                 key={i}
+                variants={itemVariants}
                 style={{
-                  ...fadeUp(testVis, i*0.12),
                   background:"#fff", borderRadius:16, padding:28,
-                  border:`1px solid ${NAVY}0E`, boxShadow:"0 4px 20px rgba(0,0,0,0.05)",
+                  border:`1px solid #0000000E`, boxShadow:"0 4px 20px rgba(0,0,0,0.05)",
                   transition:"transform 0.25s, box-shadow 0.25s"
                 }}
                 onMouseEnter={e => { e.currentTarget.style.transform="translateY(-5px)"; e.currentTarget.style.boxShadow="0 12px 40px rgba(0,0,0,0.10)"; }}
                 onMouseLeave={e => { e.currentTarget.style.transform="none"; e.currentTarget.style.boxShadow="0 4px 20px rgba(0,0,0,0.05)"; }}
               >
                 <div style={{ color:"#F5A623", fontSize:18, marginBottom:12, letterSpacing:2 }}>★★★★★</div>
-                <p style={{ fontSize:14, color:`${NAVY}80`, lineHeight:1.7, margin:"0 0 20px", fontStyle:"italic" }}>
+                <p style={{ fontSize:14, color:`#00000080`, lineHeight:1.7, margin:"0 0 20px", fontStyle:"italic" }}>
                   "{t.text}"
                 </p>
-                <div style={{ borderTop:`1px solid ${NAVY}10`, paddingTop:16 }}>
+                <div style={{ borderTop:`1px solid #00000010`, paddingTop:16 }}>
                   <div style={{ fontWeight:800, fontSize:14, color:NAVY }}>{t.name}</div>
-                  <div style={{ fontSize:12, color:`${NAVY}55`, marginTop:2 }}>{t.company}</div>
+                  <div style={{ fontSize:12, color:`#00000055`, marginTop:2 }}>{t.company}</div>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -404,44 +433,68 @@ export const Enterprise = () => {
         padding:"64px clamp(20px,6%,100px)",
         background:NAVY, textAlign:"center"
       }}>
-        <p style={{ fontSize:11, fontWeight:800, letterSpacing:"0.2em", color:`${RED}`, textTransform:"uppercase", margin:"0 0 14px" }}>
-          Get in touch
-        </p>
-        <h3 style={{ fontSize:"clamp(1.4rem,3vw,2.2rem)", fontWeight:900, color:"#fff", margin:"0 0 16px" }}>
-          For Any More Queries
-        </h3>
-        <p style={{ fontSize:15, color:"rgba(255,255,255,0.7)", margin:"0 0 28px" }}>
-          Reach us at{" "}
-          <a href="tel:9667309777" style={{ color:RED, fontWeight:800, textDecoration:"none" }}>9667309777</a>
-          {" "}to know more and get started.
-        </p>
-        <a
-          href="tel:9667309777"
-          style={{
-            display:"inline-block", background:RED, color:"#fff",
-            padding:"13px 32px", borderRadius:100, fontWeight:800, fontSize:15,
-            textDecoration:"none", boxShadow:`0 6px 24px ${RED}50`,
-            transition:"transform 0.2s, box-shadow 0.2s"
-          }}
-          onMouseEnter={e => { e.currentTarget.style.transform="translateY(-2px)"; }}
-          onMouseLeave={e => { e.currentTarget.style.transform="none"; }}
+        <motion.div
+           initial="hidden"
+           whileInView="visible"
+           viewport={{ once: true }}
+           variants={containerVariants}
         >
-          Request a Callback →
-        </a>
+          <motion.p variants={itemVariants} style={{ fontSize:11, fontWeight:800, letterSpacing:"0.2em", color:`${RED}`, textTransform:"uppercase", margin:"0 0 14px" }}>
+            Get in touch
+          </motion.p>
+          <motion.h3 variants={itemVariants} style={{ fontSize:"clamp(1.4rem,3vw,2.2rem)", fontWeight:900, color:"#fff", margin:"0 0 16px" }}>
+            For Any More Queries
+          </motion.h3>
+          <motion.p variants={itemVariants} style={{ fontSize:15, color:"rgba(255,255,255,0.7)", margin:"0 0 28px" }}>
+            Reach us at{" "}
+            <a href="tel:9667309777" style={{ color:RED, fontWeight:800, textDecoration:"none" }}>9667309777</a>
+            {" "}to know more and get started.
+          </motion.p>
+          <motion.div variants={itemVariants}>
+            <a
+              href="tel:9667309777"
+              style={{
+                display:"inline-block", background:RED, color:"#fff",
+                padding:"13px 32px", borderRadius:100, fontWeight:800, fontSize:15,
+                textDecoration:"none", boxShadow:`0 6px 24px #EE1C2550`,
+                transition:"transform 0.2s, box-shadow 0.2s"
+              }}
+              onMouseEnter={e => { e.currentTarget.style.transform="translateY(-2px)"; }}
+              onMouseLeave={e => { e.currentTarget.style.transform="none"; }}
+            >
+              Request a Callback →
+            </a>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────── */}
-      <section ref={faqRef} style={{ padding:"96px clamp(20px,6%,100px)", background:LIGHT }}>
+      <section style={{ padding:"96px clamp(20px,6%,100px)", background:LIGHT }}>
         <div style={{ maxWidth:720, margin:"0 auto" }}>
-          <div style={{ textAlign:"center", marginBottom:52, ...fadeUp(faqVis,0) }}>
-            <Label>FAQ</Label>
-            <h2 style={{ fontSize:"clamp(1.6rem,3vw,2.4rem)", fontWeight:900, color:NAVY, margin:0 }}>
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={containerVariants}
+            style={{ textAlign:"center", marginBottom:52 }}
+          >
+            <motion.div variants={itemVariants}><Label>FAQ</Label></motion.div>
+            <motion.h2 variants={itemVariants} style={{ fontSize:"clamp(1.6rem,3vw,2.4rem)", fontWeight:900, color:NAVY, margin:0 }}>
               Frequently Asked Questions
-            </h2>
-          </div>
-          <div style={{ ...fadeUp(faqVis,0.1) }}>
-            {FAQS.map((f,i) => <FaqItem key={i} q={f.q} a={f.a} />)}
-          </div>
+            </motion.h2>
+          </motion.div>
+          <motion.div 
+             initial="hidden"
+             whileInView="visible"
+             viewport={{ once: true }}
+             variants={containerVariants}
+          >
+            {FAQS.map((f,i) => (
+              <motion.div key={i} variants={itemVariants}>
+                <FaqItem q={f.q} a={f.a} />
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </section>
 

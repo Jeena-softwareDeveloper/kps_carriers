@@ -8,8 +8,8 @@ const features = [
     title: "Asset-Based Reliability",
     desc: "Direct access to our 500+ owned fleet. We manage the entire lifecycle of your shipment from pick-up to delivery, eliminating middleman risks and ensuring 100% vehicle availability for your critical FTL needs.",
     icon: <Shield size={28} />,
-    color: "from-[#1A237E] to-[#3949AB]",
-    accent: "#3949AB",
+    color: "from-[#000000] to-[#1a1a1a]",
+    accent: "#EE1C25",
     tag: "Security",
     metric: "500+",
     metricLabel: "Owned Fleet"
@@ -19,8 +19,8 @@ const features = [
     title: "Smart Visibility",
     desc: "Stay ahead with our 24/7 GPS-enabled tracking ecosystem. Receive automated milestone notifications, live location sharing for your customers, and predictive delay alerts that keep your operations running smoothly.",
     icon: <MapPin size={28} />,
-    color: "from-[#EF1D26] to-[#FF5252]",
-    accent: "#FF5252",
+    color: "from-[#EE1C25] to-[#c1141b]",
+    accent: "#ffffff",
     tag: "Tracking",
     metric: "24/7",
     metricLabel: "Live Tracking"
@@ -30,8 +30,8 @@ const features = [
     title: "Financial Transparency",
     desc: "Experience clutter-free logistics with instant digital Proof of Delivery (POD) and transparent unit-based billing. No hidden surcharges or brokerage fees—just clear, predictable invoicing.",
     icon: <CreditCard size={28} />,
-    color: "from-[#00695C] to-[#009688]",
-    accent: "#009688",
+    color: "from-[#1a1a1a] to-[#000000]",
+    accent: "#EE1C25",
     tag: "Fintech",
     metric: "100%",
     metricLabel: "Transparent"
@@ -71,9 +71,8 @@ export const GiftPromo = () => {
           className="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-white"
           style={{
             background: `
-              radial-gradient(circle at 20% 30%, rgba(26,35,126,0.03) 0%, transparent 50%),
-              radial-gradient(circle at 80% 70%, rgba(239,29,38,0.04) 0%, transparent 50%),
-              radial-gradient(circle at 40% 80%, rgba(0,105,92,0.03) 0%, transparent 50%),
+              radial-gradient(circle at 20% 30%, rgba(238,28,37,0.03) 0%, transparent 50%),
+              radial-gradient(circle at 80% 70%, rgba(0,0,0,0.04) 0%, transparent 50%),
               linear-gradient(135deg, #ffffff 0%, #f8f9fc 100%)
             `
           }}
@@ -81,7 +80,7 @@ export const GiftPromo = () => {
         
         {/* Animated gradient orbs */}
         <motion.div
-          className="absolute top-[-20%] left-[-10%] w-[80%] h-[80%] rounded-full bg-gradient-to-r from-navy/8 to-brand-red/8 blur-3xl"
+          className="absolute top-[-20%] left-[-10%] w-[80%] h-[80%] rounded-full bg-gradient-to-r from-black/5 to-[#EE1C25]/5 blur-3xl"
           animate={{
             x: [0, 30, -20, 0],
             y: [0, -20, 30, 0],
@@ -95,7 +94,7 @@ export const GiftPromo = () => {
         />
         
         <motion.div
-          className="absolute bottom-[-30%] right-[-10%] w-[70%] h-[70%] rounded-full bg-gradient-to-l from-teal-500/10 to-navy/10 blur-3xl"
+          className="absolute bottom-[-30%] right-[-10%] w-[70%] h-[70%] rounded-full bg-gradient-to-l from-[#EE1C25]/5 to-black/5 blur-3xl"
           animate={{
             x: [0, -40, 20, 0],
             y: [0, 30, -20, 0],

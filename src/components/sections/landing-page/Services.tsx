@@ -1,27 +1,30 @@
-import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+
+/* ─── tokens ─────────────────────────────────────────── */
+const RED   = "#EE1C25";
+const NAVY  = "#000000";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.33, 1, 0.68, 1] as const },
+  },
+};
 
 export const Services = () => {
-  const servicesRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    const revealElements = servicesRef.current?.querySelectorAll(".reveal");
-    revealElements?.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
   const services = [
     { icon: "🚛", title: "Full Truck Load (FTL)", text: "Dedicated vehicles for single-origin to single-destination loads. Maximum security and speed for bulk freight." },
     { icon: "📦", title: "Contract Logistics", text: "Long-term freight partnerships for businesses with regular shipping schedules across South India." },
@@ -30,24 +33,42 @@ export const Services = () => {
   ];
 
   return (
-    <section id="services" ref={servicesRef} className="section-navy py-16 lg:py-24 px-[8%] md:px-[5%] relative overflow-hidden bg-navy">
+    <section id="services" style={{ background: NAVY, padding: "96px clamp(20px,6%,100px)", position: "relative", overflow: "hidden" }}>
       {/* Decorative Layer */}
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-red/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
+      <div style={{ position: "absolute", top: 0, right: 0, width: 400, height: 400, background: `${RED}10`, borderRadius: "50%", filter: "blur(100px)", transform: "translate(50%, -50%)" }}></div>
       
-      <div className="services-container relative mt-[3.5rem] -mx-[5%] px-[5%] overflow-hidden">
-        <div className="services-grid flex flex-nowrap lg:grid lg:grid-cols-4 gap-[1.5rem] lg:gap-[2rem] overflow-x-auto no-scrollbar pb-8 reveal">
+      <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative" }}>
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={containerVariants}
+          style={{ 
+            display: "grid", 
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", 
+            gap: 24 
+          }}
+        >
           {services.map((s, i) => (
-            <div key={i} className="service-card min-w-[280px] lg:min-w-0 p-[2.5rem] bg-white/5 border border-white/10 hover:border-brand-red hover:bg-white/10 transition-all rounded-xl group flex flex-col items-center text-center lg:items-start lg:text-left">
-              <div className="text-[2.5rem] lg:text-[2.8rem] mb-[1.5rem] transition-transform group-hover:scale-110">{s.icon}</div>
-              <h3 className="card-title text-white font-bold opacity-100">
+            <motion.div 
+              key={i} 
+              variants={itemVariants}
+              whileHover={{ y: -8, backgroundColor: "rgba(255,255,255,0.08)", borderColor: RED }}
+              style={{ 
+                padding: 40, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", 
+                transition: "all 0.3s", borderRadius: 20, textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center"
+              }}
+            >
+              <div style={{ fontSize: "2.8rem", marginBottom: 24 }}>{s.icon}</div>
+              <h3 style={{ fontSize: "1.25rem", fontWeight: 800, color: "#fff", marginBottom: 12 }}>
                 {s.title}
               </h3>
-              <p className="text-white/70 text-[0.95rem] leading-relaxed">
+              <p style={{ fontSize: 15, color: "rgba(255,255,255,0.6)", lineHeight: 1.6, margin: 0 }}>
                 {s.text}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
