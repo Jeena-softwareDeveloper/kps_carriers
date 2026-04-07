@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Navbar } from "./components/layout/Navbar";
 import { Hero } from "./components/sections/landing-page/Hero";
 import { Services } from "./components/sections/landing-page/Services";
@@ -11,6 +11,11 @@ import { Footer } from "./components/layout/Footer";
 
 function App() {
   const [view, setView] = useState("Home");
+  
+  // Scroll to top when view changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [view]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -28,7 +33,7 @@ function App() {
         {view === "For Enterprise" && <Enterprise />}
         {view === "What We Provide" && <WhatWeProvide />}
       </main>
-      <Footer />
+      <Footer onViewChange={setView} />
     </div>
   );
 }

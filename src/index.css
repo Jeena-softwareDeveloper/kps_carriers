@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-red: #EF1D26;
-  --color-brand-pink: #ED1C8B;
-  --color-navy: #121212; /* Rich Black for branding contrast */
-  --color-blue: #0A0A0A;
-  --color-accent: #EF1D26; /* Primary Red */
+  --color-brand-red: #EE1C25;      /* Precise Red from Logo Star */
+  --color-brand-pink: #D51B5D;     /* Precise Pink/Magenta from KPS Text */
+  --color-navy: #000000;           /* True Black from Carrier Text */
+  --color-blue: #1A237E;           /* Deep Navy for secondary UI */
+  --color-accent: #EE1C25;         /* Primary Red */
   --color-accent-hover: #D11921;
   --color-gold: #F5A623;
   --color-light: #f8f9fa;
   --color-grey: #8A9BB0;
-  --color-dark-grey: #3A4A5C;
-  --color-border: #D0DAE8;
+  --color-dark-grey: #333333;      /* Darker grey for better contrast */
+  --color-border: #E5E9F0;
   
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-condensed: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;

@@ -1,11 +1,16 @@
-export const Footer = () => {
+import logo from "../../assets/logo.png";
+
+interface FooterProps {
+  onViewChange?: (view: string) => void;
+}
+
+export const Footer = ({ onViewChange }: FooterProps) => {
   return (
     <footer className="section-navy py-16 lg:py-24 px-[8%] md:px-[5%] relative z-10 border-t-2 border-brand-red/20 bg-[#0a081e]">
       <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-16 lg:mb-20">
         <div className="space-y-8">
-          <div className="nav-logo flex items-center gap-2 text-[1.6rem] font-black tracking-tighter transition-transform hover:scale-105">
-            <span className="text-brand-pink">KPS</span>
-            <span className="text-white italic font-medium -ml-1">CARRIER</span>
+          <div className="flex items-center gap-2 transition-transform hover:scale-105">
+            <img src={logo} alt="KPS Carrier Logo" className="h-14 lg:h-16 w-auto object-contain brightness-110" />
           </div>
           <p className="opacity-70 text-[0.95rem] font-medium italic">
             Reliable Full Truck Load freight logistics across South India. Serving businesses with committed fleet options from Tata Ace to 14-Wheeler Taurus.
@@ -24,6 +29,13 @@ export const Footer = () => {
               <li key={link}>
                 <a
                   href={`#${link.toLowerCase().replace(" ", "")}`}
+                  onClick={() => {
+                    if (onViewChange) {
+                      onViewChange("Home");
+                      // Standard sections are on Home, so we switch and then scroll
+                      window.scrollTo({ top: 0, behavior: "instant" });
+                    }
+                  }}
                   className="transition-colors hover:text-brand-red font-bold"
                 >
                   {link}
@@ -67,7 +79,7 @@ export const Footer = () => {
       </div>
       
       <div className="footer-bottom border-t border-white/5 pt-[3rem] flex flex-col md:flex-row justify-between items-center opacity-40 gap-6 md:gap-0 tracking-widest text-[0.75rem] font-black uppercase text-white">
-        <p>&copy; 2026 <span className="text-brand-red italic underline underline-offset-4 decoration-2">KPS Carriers</span> &nbsp;|&nbsp; South India Logistics</p>
+        <p>&copy; 2026 <span className="text-brand-pink font-bold uppercase">KPS</span> <span className="text-white italic font-bold">Carrier</span> &nbsp;|&nbsp; South India Logistics</p>
         <p className="bg-white/5 px-4 py-2 rounded-lg border border-white/10 italic normal-case tracking-normal">FTL Specialist &nbsp;|&nbsp; Asset-Based</p>
       </div>
     </footer>

@@ -451,7 +451,7 @@ export const Enterprise = () => {
         borderTop:`1px solid ${NAVY}10`, textAlign:"center",
         fontSize:12, color:`${NAVY}45`
       }}>
-        © 2025 KPS Carriers Enterprise · Reliable Goods Transportation
+        © 2026 KPS Carrier Enterprise · Reliable Goods Transportation
       </footer>
 
       <style>{`

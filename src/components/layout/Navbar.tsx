@@ -7,6 +7,8 @@ interface NavbarProps {
   onViewChange: (view: string) => void;
 }
 
+import logo from "../../assets/logo.png";
+
 export const Navbar = ({ activeView, onViewChange }: NavbarProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -34,10 +36,18 @@ export const Navbar = ({ activeView, onViewChange }: NavbarProps) => {
         <div className="flex-1 flex justify-start">
           <a 
             href="#" 
-            onClick={(e) => { e.preventDefault(); onViewChange("Home"); }}
-            className="nav-logo flex items-center gap-2 text-[1.4rem] font-black tracking-tighter"
+            onClick={(e) => { 
+              e.preventDefault(); 
+              onViewChange("Home"); 
+              window.scrollTo({ top: 0, behavior: "instant" });
+            }}
+            className="flex items-center gap-2 group transition-transform hover:scale-105"
           >
-            <span className="text-navy">KPS CARRIERS</span>
+            <img 
+              src={logo} 
+              alt="KPS Carrier Logo" 
+              className="h-10 lg:h-12 w-auto object-contain"
+            />
           </a>
         </div>
         
@@ -48,7 +58,11 @@ export const Navbar = ({ activeView, onViewChange }: NavbarProps) => {
               <li key={item}>
                 <a
                   href="#"
-                  onClick={(e) => { e.preventDefault(); onViewChange(item); }}
+                  onClick={(e) => { 
+                    e.preventDefault(); 
+                    onViewChange(item); 
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
                   className={`text-[0.95rem] font-bold tracking-tight transition-all py-2 border-b-2 ${activeView === item ? "border-brand-red text-brand-red" : "border-transparent text-navy/60 hover:text-brand-red hover:border-brand-red/20"}`}
                 >
                   {item}
@@ -135,10 +149,7 @@ export const Navbar = ({ activeView, onViewChange }: NavbarProps) => {
          {/* Drawer */}
          <div className={`absolute top-0 right-0 h-full w-[85%] max-w-[360px] bg-white shadow-2xl flex flex-col p-8 transform transition-transform duration-500 ease-in-out ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}>
             <div className="mb-10 border-b border-navy/5 pb-8 flex items-center justify-between">
-               <div className="nav-logo flex items-center gap-2 text-[1.4rem] font-black tracking-tighter">
-                  <span className="text-navy">KPS CARRIERS</span>
-                  <span className="w-2 h-2 rounded-full border-2 border-navy -ml-1 mt-1 opacity-40"></span>
-               </div>
+               <img src={logo} alt="KPS Logo" className="h-10 w-auto object-contain" />
             </div>
 
             <p className="text-[0.65rem] uppercase tracking-widest font-black text-navy/30 mb-6">Menu</p>
@@ -147,7 +158,12 @@ export const Navbar = ({ activeView, onViewChange }: NavbarProps) => {
                   <a
                     key={item}
                     href="#"
-                    onClick={(e) => { e.preventDefault(); onViewChange(item); toggleMenu(); }}
+                    onClick={(e) => { 
+                       e.preventDefault(); 
+                       onViewChange(item); 
+                       toggleMenu(); 
+                       window.scrollTo({ top: 0, behavior: "instant" });
+                    }}
                     className={`text-[1.2rem] font-bold transition-all flex justify-between items-center px-6 py-4 rounded-xl ${activeView === item ? "bg-brand-red text-white" : "bg-navy/5 text-navy hover:text-navy/60"}`}
                   >
                     {item}
