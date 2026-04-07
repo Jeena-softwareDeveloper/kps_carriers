@@ -1,32 +1,9 @@
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { useRef } from "react";
-
-/* ─── tokens ─────────────────────────────────────────── */
-const RED   = "#EE1C25";
-const NAVY  = "#000000";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.33, 1, 0.68, 1] as const },
-  },
-};
 
 export const About = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const truckRef = useRef<HTMLDivElement>(null);
 
   // Scroll progress for truck movement (left to right)
   const { scrollYProgress } = useScroll({
@@ -45,6 +22,24 @@ export const About = () => {
   const smoothY = useSpring(truckY, { stiffness: 100, damping: 30 });
   const smoothRotate = useSpring(truckRotate, { stiffness: 80, damping: 25 });
   const smoothScale = useSpring(truckScale, { stiffness: 120, damping: 30 });
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    const revealElements = sectionRef.current?.querySelectorAll(".reveal");
+    revealElements?.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
 
   // Stats and milestones data
   const stats = [
@@ -64,116 +59,117 @@ export const About = () => {
   return (
     <section
       id="about"
-      style={{ background: "#fff", padding: "80px clamp(20px,6%,100px)", position: "relative", overflow: "hidden" }}
+      className="relative bg-white py-12 lg:py-16 px-[5%] lg:px-[8%] overflow-hidden"
       ref={sectionRef}
     >
       {/* Animated Truck */}
       <motion.div
+        ref={truckRef}
         className="fixed z-50 pointer-events-none"
         style={{
-          x: smoothX, y: smoothY, rotate: smoothRotate, scale: smoothScale,
-          left: 0, top: "35%",
+          x: smoothX,
+          y: smoothY,
+          rotate: smoothRotate,
+          scale: smoothScale,
+          left: 0,
+          top: "35%", // Adjusted from 25% for mobile friendliness
         }}
       >
-        <div style={{ position: "relative" }}>
-          <svg width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.2))" }}>
-            <rect x="70" y="25" width="40" height="35" rx="5" fill={NAVY} />
-            <rect x="75" y="30" width="15" height="15" rx="2" fill="#87CEEB" />
-            <rect x="10" y="15" width="60" height="45" rx="4" fill={RED} />
-            <circle cx="30" cy="65" r="12" fill="#333" />
-            <circle cx="30" cy="65" r="6" fill="#CCC" />
-            <circle cx="85" cy="65" r="12" fill="#333" />
-            <circle cx="85" cy="65" r="6" fill="#CCC" />
-            <motion.circle cx="110" cy="20" r="5" fill="#888" animate={{ x: [0, 5, 10], opacity: [0.6, 0.3, 0] }} transition={{ duration: 0.8, repeat: Infinity }} />
-          </svg>
+        <div className="relative">
+          {/* Truck SVG (custom design) */}
+          <div className="relative">
+            <svg
+              width="120"
+              height="80"
+              viewBox="0 0 120 80"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="drop-shadow-2xl"
+            >
+              {/* Truck cabin */}
+              <rect x="70" y="25" width="40" height="35" rx="5" fill="#1A237E" />
+              <rect x="75" y="30" width="15" height="15" rx="2" fill="#87CEEB" /> {/* Window */}
+              {/* Cargo box */}
+              <rect x="10" y="15" width="60" height="45" rx="4" fill="#EF1D26" />
+              <rect x="15" y="20" width="50" height="10" rx="2" fill="#FF5252" opacity="0.6" />
+              <rect x="15" y="35" width="50" height="10" rx="2" fill="#FF5252" opacity="0.6" />
+              {/* Wheels */}
+              <circle cx="30" cy="65" r="12" fill="#333" />
+              <circle cx="30" cy="65" r="6" fill="#CCC" />
+              <circle cx="85" cy="65" r="12" fill="#333" />
+              <circle cx="85" cy="65" r="6" fill="#CCC" />
+              {/* Exhaust smoke */}
+              <motion.circle
+                cx="110"
+                cy="20"
+                r="5"
+                fill="#888"
+                animate={{ x: [0, 5, 10], opacity: [0.6, 0.3, 0] }}
+                transition={{ duration: 0.8, repeat: Infinity }}
+              />
+            </svg>
+          </div>
+          {/* Road line under truck (optional) */}
           <motion.div
-            style={{ position: "absolute", bottom: -8, left: 0, width: "100%", height: 4, background: "#FDB813", borderRadius: 100 }}
+            className="absolute -bottom-2 left-0 w-full h-1 bg-yellow-500 rounded-full"
             animate={{ x: [-20, 20], opacity: [0.5, 1] }}
             transition={{ duration: 0.5, repeat: Infinity }}
           />
         </div>
       </motion.div>
 
-      {/* Decorative Layer */}
-      <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      {/* Background animated gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-white via-gray-50 to-white pointer-events-none">
         <motion.div
+          className="absolute top-20 left-10 w-72 h-72 bg-brand-red/5 rounded-full blur-3xl"
           animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
           transition={{ duration: 15, repeat: Infinity }}
-          style={{ position: "absolute", top: "10%", left: "5%", width: 300, height: 300, background: `${RED}05`, borderRadius: "50%", filter: "blur(100px)" }}
         />
         <motion.div
+          className="absolute bottom-20 right-10 w-80 h-80 bg-navy/5 rounded-full blur-3xl"
           animate={{ x: [0, -40, 0], y: [0, 30, 0] }}
           transition={{ duration: 18, repeat: Infinity }}
-          style={{ position: "absolute", bottom: "10%", right: "5%", width: 350, height: 350, background: `${NAVY}05`, borderRadius: "50%", filter: "blur(100px)" }}
         />
       </div>
 
-      <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 10 }}>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={containerVariants}
-          style={{ textAlign: "center", marginBottom: 64 }}
-        >
-          <motion.span 
-            variants={itemVariants}
-            style={{ fontSize: 11, fontWeight: 800, letterSpacing: "0.2em", textTransform: "uppercase", color: RED, display: "inline-block", marginBottom: 12 }}
-          >
-            About Us
-          </motion.span>
-          <motion.h2 
-            variants={itemVariants}
-            style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 900, color: NAVY, margin: 0 }}
-          >
-            Who We Are
-          </motion.h2>
-        </motion.div>
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="section-tag text-center lg:text-left reveal opacity-0 translate-y-8 transition-all duration-700">
+          About Us
+        </div>
+        <h2 className="text-[clamp(1.8rem,4vw,2.5rem)] mb-6 font-extrabold text-navy text-center lg:text-left leading-tight reveal opacity-0 translate-y-8 transition-all duration-700 delay-100">
+          Who We Are
+        </h2>
 
         {/* Main content grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 460px), 1fr))", gap: 64, alignItems: "center" }}>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mt-12 lg:mt-16 reveal opacity-0 translate-y-8 transition-all duration-700 delay-200">
           {/* Quote card */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            style={{
-              background: NAVY, padding: "clamp(32px, 8%, 64px)", borderRadius: 32, 
-              borderLeft: `8px solid ${RED}`, boxShadow: "0 40px 100px rgba(0,0,0,0.15)",
-              position: "relative", overflow: "hidden"
-            }}
-          >
-            <div style={{ position: "absolute", top: -20, right: -20, fontSize: "10rem", fontWeight: 900, color: "#fff", opacity: 0.03, pointerEvents: "none" }}>KPS</div>
-            <div style={{ position: "relative", zIndex: 10 }}>
-              <div style={{ fontSize: "clamp(1.4rem, 3vw, 2.2rem)", color: "#fff", lineHeight: 1.2, fontWeight: 600, fontStyle: "italic" }}>
+          <div className="about-visual bg-navy p-8 lg:p-12 rounded-3xl border-t-[6px] border-brand-red shadow-2xl relative overflow-hidden group">
+            <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+              <span className="text-[5rem] lg:text-[8rem] leading-none font-black text-brand-pink">KPS</span>
+            </div>
+            <div className="relative z-10">
+              <div className="text-[1.4rem] lg:text-[2rem] text-white leading-[1.2] font-medium text-center lg:text-left italic">
                 "Moving goods is our business. <br />
-                <span style={{ color: RED, display: "block", marginTop: 16, fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", fontWeight: 900, fontStyle: "normal" }}>
+                <em className="text-brand-red not-italic block mt-4 px-0 lg:px-4 border-l-0 lg:border-l-4 border-brand-red text-[1.8rem] lg:text-[2.5rem] font-extrabold normal-case">
                   Moving your business forward
-                </span> is our mission."
+                </em> is our mission."
               </div>
-              <p style={{ color: "rgba(255,255,255,0.4)", marginTop: 40, letterSpacing: "0.2em", fontWeight: 800, fontSize: 11, textTransform: "uppercase" }}>
+              <p className="text-white mt-10 tracking-widest uppercase opacity-60 font-black text-[0.7rem] lg:text-[0.8rem] text-center lg:text-left">
                 — KPS Carriers, South India
               </p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Description & features */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={containerVariants}
-            style={{ display: "flex", flexDirection: "column", gap: 24 }}
-          >
-            <motion.h3 variants={itemVariants} style={{ fontSize: "1.4rem", fontWeight: 800, color: NAVY }}>
+          <div className="about-text space-y-6 lg:space-y-8">
+            <h3 className="card-title text-navy font-extrabold text-[1.2rem] lg:text-[1.4rem] text-center lg:text-left">
               South India's Trusted FTL Partner
-            </motion.h3>
-            <motion.p variants={itemVariants} style={{ fontSize: 16, color: "rgba(0,0,0,0.7)", lineHeight: 1.7, borderLeft: `4px solid ${RED}`, paddingLeft: 24 }}>
+            </h3>
+            <p className="subtext-premium border-l-0 lg:border-l-4 border-brand-red pl-0 lg:pl-6 text-navy/80 text-center lg:text-left">
               KPS Carriers is a specialized Full Truck Load (FTL) logistics company. We connect businesses
               with the right vehicle for their bulk freight needs — from Tata Ace to 14-Wheeler Taurus.
-            </motion.p>
-            <motion.ul variants={containerVariants} style={{ listStyle: "none", padding: 0, margin: 0 }}>
+            </p>
+            <ul className="list-none space-y-2 lg:space-y-4">
               {[
                 "Asset-Based Punctuality",
                 "Direct Carrier Transparency",
@@ -182,95 +178,121 @@ export const About = () => {
               ].map((v, i) => (
                 <motion.li
                   key={i}
-                  variants={itemVariants}
-                  whileHover={{ x: 8 }}
-                  style={{ display: "flex", alignItems: "center", gap: 16, padding: "16px 0", borderBottom: "1px solid rgba(0,0,0,0.05)", fontWeight: 700, fontSize: 15, cursor: "default" }}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                  className="flex items-center justify-center lg:justify-start gap-4 py-3 lg:py-4 border-b border-navy/5 group cursor-default"
                 >
-                  <span style={{ color: RED }}>▸</span>
-                  {v}
+                  <span className="text-brand-red transition-transform group-hover:translate-x-1 inline-block font-black">
+                    ▸
+                  </span>
+                  <span className="font-bold group-hover:text-brand-red transition-colors text-[0.9rem] lg:text-[1rem]">
+                    {v}
+                  </span>
                 </motion.li>
               ))}
-            </motion.ul>
-          </motion.div>
+            </ul>
+          </div>
         </div>
 
         {/* Stats Section */}
         <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={containerVariants}
-          style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 24, marginTop: 80 }}
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-12 lg:mt-16"
         >
           {stats.map((stat, idx) => (
             <motion.div
               key={idx}
-              variants={itemVariants}
-              whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(0,0,0,0.08)" }}
-              style={{ background: "#fff", borderRadius: 24, padding: 32, textAlign: "center", border: "1px solid rgba(0,0,0,0.08)", boxShadow: "0 4px 20px rgba(0,0,0,0.03)" }}
+              whileHover={{ scale: 1.05, y: -5 }}
+              className="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-6 text-center shadow-lg border border-navy/10"
             >
-              <div style={{ fontSize: "2.5rem", marginBottom: 16 }}>{stat.icon}</div>
-              <div style={{ fontSize: "2rem", fontWeight: 900, color: NAVY }}>{stat.value}</div>
-              <div style={{ fontSize: 13, color: "rgba(0,0,0,0.5)", fontWeight: 600, marginTop: 4 }}>{stat.label}</div>
+              <div className="text-4xl mb-3">{stat.icon}</div>
+              <div className="text-2xl lg:text-3xl font-black text-navy">{stat.value}</div>
+              <div className="text-sm text-navy/60 font-medium mt-1">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>
 
         {/* Journey Timeline */}
-        <div style={{ marginTop: 96 }}>
-          <motion.h3 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 900, color: NAVY, textAlign: "center", marginBottom: 64 }}
-          >
+        <div className="mt-12 lg:mt-16">
+          <h3 className="text-2xl lg:text-3xl font-bold text-navy text-center mb-12 reveal opacity-0 translate-y-8 transition-all duration-700">
             Our Journey 🛣️
-          </motion.h3>
-          
-          <div style={{ position: "relative", maxWidth: 900, margin: "0 auto" }}>
-            <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", width: 2, height: "100%", background: `linear-gradient(to bottom, ${RED}, ${NAVY})`, opacity: 0.2 }} className="hidden md:block" />
+          </h3>
+          <div className="relative">
+            {/* Timeline line with dashed road effect */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-brand-red to-navy rounded-full hidden lg:block" />
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 48 }}>
-              {milestones.map((m, idx) => (
+            <div className="space-y-12 lg:space-y-0 lg:grid lg:grid-cols-2 gap-x-12 gap-y-16">
+              {milestones.map((milestone, idx) => (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, x: idx % 2 === 0 ? -40 : 40 }}
+                  initial={{ opacity: 0, x: idx % 2 === 0 ? -50 : 50 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6 }}
-                  style={{ display: "flex", justifyContent: idx % 2 === 0 ? "flex-end" : "flex-start", width: "100%", position: "relative" }}
+                  transition={{ duration: 0.6, delay: idx * 0.15 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  className={`relative ${idx % 2 === 0 ? "lg:text-right lg:pr-12" : "lg:pl-12"}`}
                 >
-                  <div style={{ width: "100%", maxWidth: "440px", background: "#fff", padding: 32, borderRadius: 24, boxShadow: "0 10px 30px rgba(0,0,0,0.05)", borderLeft: `6px solid ${RED}` }}>
-                    <div style={{ color: RED, fontWeight: 900, fontSize: "1.4rem" }}>{m.year}</div>
-                    <h4 style={{ fontSize: "1.1rem", fontWeight: 800, color: NAVY, marginTop: 8 }}>{m.title}</h4>
-                    <p style={{ fontSize: 14, color: "rgba(0,0,0,0.6)", marginTop: 8, lineHeight: 1.6 }}>{m.desc}</p>
+                  <div className="bg-white rounded-xl p-6 shadow-lg border-l-4 border-brand-red hover:shadow-xl transition-shadow">
+                    <div className="text-brand-red font-black text-xl">{milestone.year}</div>
+                    <h4 className="text-navy font-bold text-lg mt-2">{milestone.title}</h4>
+                    <p className="text-navy/60 text-sm mt-1">{milestone.desc}</p>
                   </div>
+                  {idx % 2 === 0 ? (
+                    <div className="hidden lg:block absolute top-1/2 right-0 w-4 h-4 bg-brand-red rounded-full transform translate-x-1/2 -translate-y-1/2" />
+                  ) : (
+                    <div className="hidden lg:block absolute top-1/2 left-0 w-4 h-4 bg-brand-red rounded-full transform -translate-x-1/2 -translate-y-1/2" />
+                  )}
                 </motion.div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Final CTA */}
+        {/* Call to action */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          style={{ marginTop: 96, textAlign: "center" }}
+          className="mt-20 text-center"
         >
-          <motion.button
-            whileHover={{ scale: 1.05, boxShadow: `0 20px 60px #EE1C2530` }}
-            whileTap={{ scale: 0.95 }}
-            style={{
-              padding: "18px 48px", borderRadius: 100, border: "none",
-              background: `linear-gradient(135deg, ${NAVY}, ${RED})`, color: "#fff",
-              fontWeight: 900, fontSize: 16, cursor: "pointer", transition: "all 0.3s"
-            }}
-          >
-            Partner with KPS →
-          </motion.button>
+          <button className="group relative inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-navy to-brand-red rounded-full text-white font-bold shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
+            <span>Partner with KPS</span>
+            <motion.span
+              animate={{ x: [0, 5, 0] }}
+              transition={{ repeat: Infinity, duration: 1.5 }}
+            >
+              →
+            </motion.span>
+          </button>
         </motion.div>
       </div>
+
+      {/* CSS for reveal animations */}
+      <style>{`
+        .reveal {
+          transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+          opacity: 1 !important;
+          transform: translateY(0) !important;
+        }
+        .section-tag {
+          display: inline-block;
+          background: linear-gradient(135deg, #EF1D26 0%, #FF8A80 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+          font-weight: 800;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          font-size: 0.75rem;
+          margin-bottom: 1rem;
+        }
+      `}</style>
     </section>
   );
 };

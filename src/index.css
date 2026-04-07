@@ -13,9 +13,6 @@
   --color-dark-grey: #333333;      /* Darker grey for better contrast */
   --color-border: #E5E9F0;
   
-  --ease-premium: cubic-bezier(0.33, 1, 0.68, 1);
-  --transition-smooth: all 0.5s var(--ease-premium);
-  
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-condensed: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
   --font-jakarta: "Plus Jakarta Sans", sans-serif;
@@ -26,7 +23,7 @@
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -40,27 +37,6 @@
   font-family: var(--font-jakarta);
   scroll-behavior: smooth;
   font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Custom Scrollbar for Smoothness */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: white;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
-  border: 2px solid white;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-brand-red);
 }
 
 body {
@@ -89,7 +65,7 @@ body {
     font-weight: 600;
     font-family: var(--font-jakarta);
     text-decoration: none;
-    transition: var(--transition-smooth);
+    transition: all 0.3s ease;
   }
 }
 

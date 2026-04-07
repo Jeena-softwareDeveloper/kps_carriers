@@ -58,8 +58,7 @@ export const Hero = () => {
           <motion.div 
             variants={containerVariants}
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+            animate="visible"
             className="flex flex-col items-center lg:items-start text-center lg:text-left"
           >
             <motion.div 
@@ -68,7 +67,7 @@ export const Hero = () => {
             >
               South India's Trusted Transport Partner
             </motion.div>
- 
+
             <motion.h1 
               variants={itemVariants}
               className="text-[clamp(2.5rem,8vw,3.8rem)] mb-4 font-black text-navy leading-[1.05] tracking-tight"
@@ -76,24 +75,23 @@ export const Hero = () => {
               Move Your <br />
               Business <span className="text-brand-red underline decoration-4 lg:decoration-8 decoration-brand-red/10 underline-offset-4 lg:underline-offset-8">Forward.</span>
             </motion.h1>
- 
+
             <motion.p 
               variants={itemVariants}
               className="text-[1rem] lg:text-[1.1rem] font-medium text-navy/70 max-w-[480px] mb-8 leading-relaxed border-l-0 lg:border-l-4 border-brand-red pl-0 lg:pl-6 bg-white/40 lg:bg-transparent p-4 lg:p-0 rounded-2xl lg:rounded-none"
             >
               Excellence in Full Truck Load (FTL) logistics. From mini trucks to heavy-duty Taurus, we deliver reliability across South India.
             </motion.p>
- 
+
             <motion.div 
               variants={itemVariants}
               className="flex justify-center lg:justify-start w-full"
             >
               <a 
                 href="#fleet" 
-                onClick={(e) => { e.preventDefault(); document.getElementById("services")?.scrollIntoView({ behavior: "smooth" }); }}
                 className="btn-premium bg-navy text-white flex items-center gap-4 transition-all hover:scale-105 shadow-2xl shadow-navy/20 text-[1.1rem] px-10 py-5 rounded-2xl w-full sm:w-auto justify-center"
               >
-                View Services
+                View Fleet Details
                 <ArrowRight className="w-6 h-6" />
               </a>
             </motion.div>
