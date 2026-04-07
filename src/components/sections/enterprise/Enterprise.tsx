@@ -6,8 +6,8 @@ const NAVY  = "#0D1B3E";
 const LIGHT = "#F7F6F2";
 
 /* ─── tiny hooks ─────────────────────────────────────── */
-function useInView(threshold = 0.15) {
-  const ref = useRef(null);
+function useInView(threshold = 0.15): [React.RefObject<HTMLDivElement | null>, boolean] {
+  const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -16,16 +16,16 @@ function useInView(threshold = 0.15) {
     );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
-  }, []);
+  }, [threshold]);
   return [ref, visible];
 }
 
-function useCountUp(end, active, duration = 1800) {
+function useCountUp(end: number, active: boolean, duration = 1800) {
   const [val, setVal] = useState(0);
   useEffect(() => {
     if (!active) return;
-    let start = 0, t0 = null;
-    const step = (ts) => {
+    let t0: number | null = null;
+    const step = (ts: number) => {
       if (!t0) t0 = ts;
       const p = Math.min((ts - t0) / duration, 1);
       setVal(Math.floor(p * end));
@@ -38,7 +38,7 @@ function useCountUp(end, active, duration = 1800) {
 }
 
 /* ─── shared animation styles ─────────────────────────── */
-const fadeUp = (visible, delay = 0) => ({
+const fadeUp = (visible: boolean, delay = 0): React.CSSProperties => ({
   opacity: visible ? 1 : 0,
   transform: visible ? "translateY(0)" : "translateY(32px)",
   transition: `opacity 0.65s ease ${delay}s, transform 0.65s ease ${delay}s`,
@@ -81,7 +81,7 @@ const FAQS = [
 const TAGS = ["Asset-Based","98% On-Time","Real-Time Tracking","Prepaid Wallet","24/7 Support"];
 
 /* ─── SectionLabel ───────────────────────────────────── */
-const Label = ({ children }) => (
+const Label = ({ children }: { children: React.ReactNode }) => (
   <span style={{
     fontSize: 11, fontWeight: 800, letterSpacing: "0.18em",
     textTransform: "uppercase", color: RED, display: "inline-block", marginBottom: 10
@@ -89,7 +89,7 @@ const Label = ({ children }) => (
 );
 
 /* ─── Stat counter ───────────────────────────────────── */
-function StatCard({ end, label, suffix, active }) {
+function StatCard({ end, label, suffix, active }: { end: number, label: string, suffix: string, active: boolean }) {
   const val = useCountUp(end, active);
   return (
     <div style={{ textAlign: "center", padding: "0 8px" }}>
@@ -102,7 +102,7 @@ function StatCard({ end, label, suffix, active }) {
 }
 
 /* ─── FAQ ────────────────────────────────────────────── */
-function FaqItem({ q, a }) {
+function FaqItem({ q, a }: { q: string, a: string }) {
   const [open, setOpen] = useState(false);
   return (
     <div style={{ borderBottom: `1px solid rgba(13,27,62,0.1)` }}>
@@ -132,7 +132,7 @@ function FaqItem({ q, a }) {
 }
 
 /* ─── Marquee (clients strip) ─────────────────────────── */
-function Marquee({ items }) {
+function Marquee({ items }: { items: string[] }) {
   const doubled = [...items, ...items];
   return (
     <div style={{ overflow: "hidden", position: "relative" }}>
@@ -150,8 +150,15 @@ function Marquee({ items }) {
 }
 
 /* ─── Main Component ──────────────────────────────────── */
+interface FormData {
+  name: string;
+  company: string;
+  phone: string;
+  email: string;
+}
+
 export const Enterprise = () => {
-  const [formData, setFormData] = useState({ name:"", company:"", phone:"", email:"" });
+  const [formData, setFormData] = useState<FormData>({ name:"", company:"", phone:"", email:"" });
 
   const [heroRef, heroVis] = useInView(0.05);
   const [statsRef, statsVis] = useInView(0.2);
@@ -256,12 +263,12 @@ export const Enterprise = () => {
             <h3 style={{ fontSize: 22, fontWeight: 800, color: NAVY, margin: "0 0 4px" }}>Get a Custom Quote</h3>
             <p style={{ fontSize: 13, color: `${NAVY}60`, margin: "0 0 28px" }}>Our team responds within 2 hours.</p>
 
-            {[
+            {( [
               { placeholder: "Your Name", field: "name", type: "text" },
               { placeholder: "Company Name", field: "company", type: "text" },
               { placeholder: "Phone Number", field: "phone", type: "tel" },
               { placeholder: "Email Address", field: "email", type: "email" },
-            ].map(f => (
+            ] as const).map(f => (
               <div key={f.field} style={{ marginBottom: 16 }}>
                 <input
                   type={f.type}

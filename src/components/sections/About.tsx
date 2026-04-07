@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 export const About = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const truckRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
 
   // Scroll progress for truck movement (left to right)
   const { scrollYProgress } = useScroll({
@@ -40,7 +39,6 @@ export const About = () => {
 
     const revealElements = sectionRef.current?.querySelectorAll(".reveal");
     revealElements?.forEach((el) => observer.observe(el));
-    setIsVisible(true);
 
     return () => observer.disconnect();
   }, []);

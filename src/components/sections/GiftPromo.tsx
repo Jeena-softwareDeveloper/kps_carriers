@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Shield, MapPin, CreditCard, ChevronRight, Sparkles } from "lucide-react";
+import { Shield, MapPin, CreditCard, Sparkles } from "lucide-react";
 
 const features = [
   {

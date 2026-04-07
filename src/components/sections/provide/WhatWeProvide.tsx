@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { Truck, Shield, Clock, MapPin, ChevronRight, Check, Package, Weight, Layers, Info, Phone } from "lucide-react";
+import { Shield, Clock, MapPin, ChevronRight, Weight, Layers, Phone } from "lucide-react";
 import tataAceImg from "../../../assets/fleet/tata_ace.png";
 import eicherImg from "../../../assets/fleet/eicher_14ft.png";
 
@@ -9,8 +8,19 @@ const RED   = "#D0292A";
 const NAVY  = "#0D1B3E";
 const LIGHT = "#F7F6F2";
 
-/* ─── data ───────────────────────────────────────────── */
-const FLEET = [
+interface Vehicle {
+  id: string;
+  name: string;
+  capacity: string;
+  body: string;
+  dimensions: string;
+  useCase: string;
+  image: string;
+  tag?: string;
+  priceHint: string;
+}
+
+const FLEET: Vehicle[] = [
   {
     id: "tata-ace",
     name: "Tata Ace (Chota Hathi)",
@@ -86,7 +96,7 @@ const SERVICES = [
 ];
 
 /* ─── Components ─────────────────────────────────────── */
-const VehicleCard = ({ vehicle }) => {
+const VehicleCard = ({ vehicle }: { vehicle: Vehicle }) => {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
