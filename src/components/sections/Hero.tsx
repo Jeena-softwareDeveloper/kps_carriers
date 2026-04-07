@@ -51,8 +51,8 @@ export const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-white via-white/60 to-transparent lg:bg-gradient-to-r lg:from-white lg:via-white/60 lg:to-transparent lg:w-3/4"></div>
       </motion.div>
 
-      <div className="container mx-auto relative z-10 px-[5%] md:px-[10%] py-12 lg:py-0">
-        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-center">
+      <div className="container mx-auto relative z-10 px-[5%] md:px-[10%] py-6 lg:py-0">
+        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-16 items-center">
           
           {/* Content Side */}
           <motion.div 
@@ -114,9 +114,9 @@ export const Hero = () => {
               </h4>
               
               <form onSubmit={(e) => e.preventDefault()} className="relative z-10 space-y-3">
-                <input type="text" placeholder="Pickup Address" required className="bg-light/50 border-transparent hover:border-brand-red/20 h-10 lg:h-12 rounded-lg text-[0.9rem] lg:text-[0.95rem] transition-all px-4" />
-                <input type="text" placeholder="Delivery Address" required className="bg-light/50 border-transparent hover:border-brand-red/20 h-10 lg:h-12 rounded-lg text-[0.9rem] lg:text-[0.95rem] transition-all px-4" />
-                <input type="tel" placeholder="Mobile Number" required className="bg-light/50 border-transparent hover:border-brand-red/20 h-10 lg:h-12 rounded-lg text-[0.9rem] lg:text-[0.95rem] transition-all px-4" />
+                <input type="text" placeholder="Pickup Address" required className="w-full bg-light/40 border border-navy/10 hover:border-brand-red/20 focus:border-brand-red/40 h-10 lg:h-11 rounded-xl text-[0.9rem] lg:text-[0.95rem] transition-all px-5 outline-none" />
+                <input type="text" placeholder="Delivery Address" required className="w-full bg-light/40 border border-navy/10 hover:border-brand-red/20 focus:border-brand-red/40 h-10 lg:h-11 rounded-xl text-[0.9rem] lg:text-[0.95rem] transition-all px-5 outline-none" />
+                <input type="tel" placeholder="Mobile Number" required className="w-full bg-light/40 border border-navy/10 hover:border-brand-red/20 focus:border-brand-red/40 h-10 lg:h-11 rounded-xl text-[0.9rem] lg:text-[0.95rem] transition-all px-5 outline-none" />
                 <button type="submit" className="btn-quote h-12 !mt-5 rounded-lg transition-all hover:brightness-110 active:scale-[0.98] shadow-2xl shadow-brand-red/30 font-black text-[1rem]">
                   GET FREE QUOTE
                 </button>

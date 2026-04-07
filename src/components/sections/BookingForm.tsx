@@ -12,7 +12,7 @@ export const BookingForm = () => {
   };
 
   return (
-    <section id="booking" className="section-navy py-16 lg:py-24 px-[5%] lg:px-[8%] relative overflow-hidden bg-navy">
+    <section id="booking" className="section-navy py-12 lg:py-16 px-[5%] lg:px-[8%] relative overflow-hidden bg-navy">
       <div className="section-tag text-white/50 text-center lg:text-left">
         Get Started
       </div>

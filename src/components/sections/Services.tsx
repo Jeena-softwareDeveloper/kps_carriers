@@ -34,15 +34,15 @@ export const Services = () => {
       {/* Decorative Layer */}
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-red/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
       
-      <div className="section-tag text-center lg:text-left text-white/50">
+      {/* <div className="section-tag text-center lg:text-left text-white/50">
         Our Solutions
-      </div>
-      <h2 className="text-[clamp(1.8rem,5vw,2.5rem)] mb-[1rem] font-extrabold text-white text-center lg:text-left leading-tight">
+      </div> */}
+      {/* <h2 className="text-[clamp(1.8rem,5vw,2.5rem)] mb-[1rem] font-extrabold text-white text-center lg:text-left leading-tight">
         B2B Freight<br />Done Right.
       </h2>
       <p className="subtext-premium border-l-0 lg:border-l-4 border-brand-red pl-0 lg:pl-6 text-white/90 text-center lg:text-left mx-auto lg:mx-0">
         Dedicated South India operations for businesses that value reliability over everything else.
-      </p>
+      </p> */}
 
       <div className="services-container relative mt-[3.5rem] -mx-[5%] px-[5%] overflow-hidden">
         <div className="services-grid flex flex-nowrap lg:grid lg:grid-cols-4 gap-[1.5rem] lg:gap-[2rem] overflow-x-auto no-scrollbar pb-8 reveal">
@@ -60,11 +60,11 @@ export const Services = () => {
         </div>
       </div>
 
-      <div className="mt-[4rem] text-center border-t border-white/10 pt-10">
+      {/* <div className="mt-[4rem] text-center border-t border-white/10 pt-10">
           <p className="text-[0.65rem] lg:text-[0.75rem] uppercase tracking-widest text-brand-red font-black">
               Full Truck Load Experts &nbsp;|&nbsp; South India Coverage
           </p>
-      </div>
+      </div> */}
     </section>
   );
 };

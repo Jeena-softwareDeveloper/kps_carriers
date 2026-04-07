@@ -1,12 +1,20 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Phone, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { Menu, X, ChevronDown, MapPin, Phone } from "lucide-react";
 
-export const Navbar = () => {
+interface NavbarProps {
+  activeView: string;
+  onViewChange: (view: string) => void;
+}
+
+export const Navbar = ({ activeView, onViewChange }: NavbarProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [active, setActive] = useState("Home");
+  const [selectedCity, setSelectedCity] = useState("Bangalore");
+  const [isCityDropdownOpen, setIsCityDropdownOpen] = useState(false);
 
-  const navItems = ["Why Us", "Steps", "Fleet", "Services", "Coverage", "About"];
+  const navItems = ["Home", "For Enterprise", "What We Provide"];
+  const cities = ["Bangalore", "Chennai", "Erode", "Hyderabad", "Coimbatore", "Kochi", "Madurai", "Mysore", "Pondicherry"];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,56 +28,101 @@ export const Navbar = () => {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-[1000] flex items-center justify-between px-[5%] transition-all duration-300 ${isScrolled ? "bg-white/95 backdrop-blur-md h-[72px] shadow-lg border-b border-navy/5" : "bg-white/80 backdrop-blur-sm h-[88px]"}`}>
+      <nav className={`fixed top-0 left-0 right-0 z-[1000] flex items-center justify-between px-[5%] transition-all duration-300 ${isScrolled ? "bg-white h-[72px] shadow-sm border-b border-navy/5" : "bg-white h-[80px]"}`}>
         
-        {/* Logo Branding */}
-        <div className="nav-logo flex items-center gap-2 text-[1.6rem] font-black tracking-tighter">
-          <span className="text-brand-pink">KPS</span>
-          <span className="text-navy italic font-medium -ml-1">CARRIER</span>
+        {/* Left: Logo Branding */}
+        <div className="flex-1 flex justify-start">
+          <a 
+            href="#" 
+            onClick={(e) => { e.preventDefault(); onViewChange("Home"); }}
+            className="nav-logo flex items-center gap-2 text-[1.4rem] font-black tracking-tighter"
+          >
+            <span className="text-navy">KPS CARRIERS</span>
+          </a>
         </div>
         
-        {/* Desktop Navigation */}
-        <ul className="hidden lg:flex list-none gap-[2.5rem] items-center m-0 p-0 text-navy">
-          {navItems.map((item) => (
-            <li key={item}>
-              <a
-                href={`#${item.toLowerCase().replace(" ", "")}`}
-                onClick={() => setActive(item)}
-                className={`nav-link text-[0.95rem] font-bold transition-all border-b-2 py-1 ${active === item ? "border-brand-red text-brand-red" : "border-transparent text-navy/70 hover:text-brand-red"}`}
-              >
-                {item}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {/* Center: Desktop Navigation */}
+        <div className="hidden lg:flex items-center justify-center flex-1">
+          <ul className="flex list-none gap-[3rem] items-center m-0 p-0 text-navy">
+            {navItems.map((item) => (
+              <li key={item}>
+                <a
+                  href="#"
+                  onClick={(e) => { e.preventDefault(); onViewChange(item); }}
+                  className={`text-[0.95rem] font-bold tracking-tight transition-all py-2 border-b-2 ${activeView === item ? "border-brand-red text-brand-red" : "border-transparent text-navy/60 hover:text-brand-red hover:border-brand-red/20"}`}
+                >
+                  {item}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-4">
-          <div className="hidden sm:flex items-center gap-3 mr-4">
-             <div className="w-10 h-10 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red">
-                <Phone size={18} />
-             </div>
-             <div className="flex flex-col">
-                <span className="text-[0.65rem] uppercase tracking-widest font-black text-navy/40">Support Hub</span>
-                <a href="tel:+919942578576" className="text-navy font-black text-[0.9rem] hover:text-brand-red">+91 99425 78576</a>
-             </div>
-          </div>
-
-          <a
-            href="#booking"
-            className="btn-premium bg-brand-red text-white px-8 py-3 transition-all hover:bg-brand-red/90 hover:scale-105 shadow-xl shadow-brand-red/20 hidden lg:flex items-center gap-2 group"
+        {/* Right: City Select & Mobile Toggle */}
+        <div className="flex-1 flex justify-end items-center gap-6">
+          {/* Animated Contact Button */}
+          <motion.a
+            href="#"
+            onClick={(e) => { e.preventDefault(); onViewChange("Home"); setTimeout(() => { document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" }); }, 100); }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="relative hidden lg:flex items-center gap-2 bg-brand-red text-white px-5 py-2.5 rounded-full font-bold text-[0.85rem] shadow-lg shadow-brand-red/20 overflow-hidden group"
           >
-            Instant Booking
-            <ArrowUpRight size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-          </a>
+            {/* Pulse background element */}
+            <motion.div 
+              animate={{ 
+                scale: [1, 1.4, 1], 
+                opacity: [0.3, 0, 0.3] 
+              }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-0 bg-white/30 rounded-full"
+            />
+            
+            <Phone size={14} className="relative z-10 animate-bounce" />
+            <span className="relative z-10 font-bold uppercase tracking-wider">Contact</span>
+          </motion.a>
+
+          {/* City Select Component */}
+          <div className="relative hidden lg:block">
+            <button 
+              onClick={() => setIsCityDropdownOpen(!isCityDropdownOpen)}
+              className="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-navy/5 transition-colors group"
+            >
+              <div className="w-8 h-8 rounded-full bg-navy/5 flex items-center justify-center text-navy/40 group-hover:bg-navy/10 group-hover:text-navy transition-all">
+                <MapPin size={16} />
+              </div>
+              <span className="text-[0.9rem] font-bold text-navy">{selectedCity}</span>
+              <ChevronDown size={14} className={`text-navy/40 transition-transform ${isCityDropdownOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {/* Dropdown Menu */}
+            {isCityDropdownOpen && (
+              <div className="absolute top-full right-0 mt-2 w-[220px] bg-white border border-navy/5 shadow-2xl rounded-2xl p-3 grid grid-cols-1 gap-1 animate-reveal z-[1001]">
+                <p className="text-[0.65rem] uppercase tracking-widest font-black text-navy/30 px-3 py-2">Select Active City</p>
+                {cities.map(city => (
+                  <button
+                    key={city}
+                    onClick={() => {
+                      setSelectedCity(city);
+                      setIsCityDropdownOpen(false);
+                    }}
+                    className={`flex items-center justify-between w-full p-3 rounded-xl text-left text-[0.9rem] font-bold transition-all ${selectedCity === city ? "bg-brand-red text-white shadow-lg shadow-brand-red/20" : "text-navy/60 hover:bg-navy/5"}`}
+                  >
+                    {city}
+                    {selectedCity === city && <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></div>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* Mobile Menu Button */}
           <button 
             onClick={toggleMenu}
-            className="lg:hidden p-2 text-navy hover:text-brand-red transition-colors relative z-[1100]"
+            className="lg:hidden p-2 text-navy hover:bg-navy/5 rounded-full transition-all relative z-[1100]"
             aria-label="Toggle Menu"
           >
-            {isMenuOpen ? <X size={32} /> : <Menu size={32} />}
+            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
       </nav>
@@ -77,50 +130,57 @@ export const Navbar = () => {
       {/* Mobile Menu Overlay/Drawer */}
       <div className={`fixed inset-0 z-[1050] lg:hidden transition-all duration-500 ease-in-out ${isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}>
          {/* Backdrop */}
-         <div className="absolute inset-0 bg-navy/60 backdrop-blur-sm" onClick={toggleMenu}></div>
+         <div className="absolute inset-0 bg-navy/20 backdrop-blur-md" onClick={toggleMenu}></div>
          
          {/* Drawer */}
-         <div className={`absolute top-0 right-0 h-full w-[80%] max-w-[340px] bg-white shadow-2xl flex flex-col p-10 transform transition-transform duration-500 ease-in-out ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}>
-            <div className="mb-12 border-b border-navy/5 pb-8">
-               <div className="nav-logo flex items-center gap-2 text-[1.8rem] font-black tracking-tighter">
-                  <span className="text-brand-pink">KPS</span>
-                  <span className="text-navy italic font-medium -ml-1">CARRIER</span>
+         <div className={`absolute top-0 right-0 h-full w-[85%] max-w-[360px] bg-white shadow-2xl flex flex-col p-8 transform transition-transform duration-500 ease-in-out ${isMenuOpen ? "translate-x-0" : "translate-x-full"}`}>
+            <div className="mb-10 border-b border-navy/5 pb-8 flex items-center justify-between">
+               <div className="nav-logo flex items-center gap-2 text-[1.4rem] font-black tracking-tighter">
+                  <span className="text-navy">KPS CARRIERS</span>
+                  <span className="w-2 h-2 rounded-full border-2 border-navy -ml-1 mt-1 opacity-40"></span>
                </div>
-               <p className="text-navy/40 text-[0.75rem] font-black uppercase tracking-widest mt-4">South India Logistic Partner</p>
             </div>
 
-            <nav className="flex flex-col gap-6">
+            <p className="text-[0.65rem] uppercase tracking-widest font-black text-navy/30 mb-6">Menu</p>
+            <nav className="flex flex-col gap-4 mb-10">
                {navItems.map((item) => (
                   <a
                     key={item}
-                    href={`#${item.toLowerCase().replace(" ", "")}`}
-                    onClick={toggleMenu}
-                    className="text-[1.3rem] font-extrabold text-navy hover:text-brand-red transition-all flex justify-between items-center group"
+                    href="#"
+                    onClick={(e) => { e.preventDefault(); onViewChange(item); toggleMenu(); }}
+                    className={`text-[1.2rem] font-bold transition-all flex justify-between items-center px-6 py-4 rounded-xl ${activeView === item ? "bg-brand-red text-white" : "bg-navy/5 text-navy hover:text-navy/60"}`}
                   >
                     {item}
-                    <span className="text-brand-red opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                    <ChevronDown className="-rotate-90 text-navy/20" size={18} />
                   </a>
                ))}
             </nav>
 
-            <div className="mt-auto pt-10 border-t border-navy/5 space-y-8">
-               <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-brand-red flex items-center justify-center text-white">
-                     <Phone size={24} />
-                  </div>
-                  <div>
-                     <p className="text-[0.65rem] uppercase tracking-widest font-black text-navy/40 mb-1">Direct Helpline</p>
-                     <p className="text-navy font-black text-[1.1rem]">+91 99425 78576</p>
-                  </div>
-               </div>
-               
-               <a
-                  href="#booking"
-                  onClick={toggleMenu}
-                  className="btn-premium w-full bg-brand-red text-white py-4 flex items-center justify-center gap-3 font-black text-[1.1rem] shadow-2xl shadow-brand-red/20 active:scale-95 transition-transform"
-               >
-                  Get A Quote Now
-               </a>
+            <p className="text-[0.65rem] uppercase tracking-widest font-black text-navy/30 mb-6">Current City</p>
+            <div className="grid grid-cols-1 gap-3 overflow-y-auto pr-2 no-scrollbar">
+               {cities.map((city) => (
+                  <button
+                    key={city}
+                    onClick={() => {
+                      setSelectedCity(city);
+                      toggleMenu();
+                    }}
+                    className={`flex items-center justify-between w-full px-6 py-4 rounded-xl text-left text-[1rem] font-bold transition-all ${selectedCity === city ? "bg-brand-red text-white shadow-lg shadow-brand-red/20" : "bg-navy/5 text-navy/60"}`}
+                  >
+                    {city}
+                    {selectedCity === city && <MapPin size={16} />}
+                  </button>
+               ))}
+            </div>
+
+            <div className="mt-auto pt-8 border-t border-navy/5">
+                <a
+                  href="#"
+                  onClick={(e) => { e.preventDefault(); onViewChange("Home"); toggleMenu(); setTimeout(() => { document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" }); }, 100); }}
+                  className="w-full bg-navy text-white py-4 rounded-xl flex items-center justify-center gap-3 font-bold text-[1rem] active:scale-95 transition-transform"
+                >
+                  Contact Business
+                </a>
             </div>
          </div>
       </div>

@@ -23,9 +23,9 @@ export const Steps = () => {
   ];
 
   return (
-    <section id="steps" className="section-white py-16 lg:py-24 px-[5%] lg:px-[8%] bg-white overflow-hidden">
+    <section id="steps" className="section-white py-10 lg:py-24 px-[5%] lg:px-[8%] bg-white overflow-hidden">
       <div className="container mx-auto">
-        <div className="text-center mb-12 lg:mb-20">
+        <div className="text-center mb-10 lg:mb-20">
           <h2 className="text-[clamp(1.8rem,5vw,2.5rem)] font-extrabold text-navy px-4">
             Book Transport Vehicles in <span className="text-brand-red">Easy Steps</span>
           </h2>
